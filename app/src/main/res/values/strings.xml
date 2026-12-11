@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Hacking Master</string>
+    <string name="app_subtitle">HACKING MASTER 001 • हिंदी एथिकल हैकिंग AI गुरु</string>
+    <string name="sign_in_title">HACKING MASTER 001</string>
+    <string name="sign_in_tagline">शुरुआत से एडवांस्ड तक — हिंदी में सुरक्षित एथिकल हैकिंग और साइबर सुरक्षा सीखें</string>
+    <string name="sign_in_with_google">Google से साइन इन करें</string>
+    <string name="safety_banner">केवल सुरक्षित, कानूनी और अधिकृत सिस्टम परीक्षण के लिए शैक्षिक प्रशिक्षण।</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_learn">कोर्स</string>
+    <string name="nav_terminal">टर्मिनल</string>
+    <string name="nav_teacher">AI गुरु</string>
+    <string name="nav_quiz">डेली क्विज़</string>
+    <string name="sign_out">साइन आउट</string>
+    <string name="start_lesson_one">Lesson 1 शुरू करें</string>
+</resources>

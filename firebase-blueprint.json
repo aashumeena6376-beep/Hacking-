@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Tracks a student's Ethical Hacking XP, current level, streak, completed lessons, and virtual lab progress.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total earned experience points."
+        },
+        "levelNumber": {
+          "type": "integer",
+          "description": "Current curriculum level (1 to 7)."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive daily learning streak."
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "IDs of completed Hindi lessons."
+        },
+        "completedLabIds": {
+          "type": "array",
+          "description": "IDs of completed safe virtual terminal lab challenges."
+        },
+        "lastQuizScore": {
+          "type": "integer",
+          "description": "Most recent quiz percentage score (0-100)."
+        },
+        "lastQuizDate": {
+          "type": "string",
+          "description": "Date string (YYYY-MM-DD) of last completed daily quiz."
+        },
+        "quizzesCompleted": {
+          "type": "integer",
+          "description": "Total number of quizzes completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "xp",
+        "levelNumber",
+        "streakDays",
+        "completedLessonIds",
+        "completedLabIds",
+        "lastQuizScore",
+        "lastQuizDate",
+        "quizzesCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable record of a completed Hindi cyber security quiz attempt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student."
+        },
+        "topicTitle": {
+          "type": "string",
+          "description": "Topic or daily quiz title."
+        },
+        "levelNumber": {
+          "type": "integer",
+          "description": "Curriculum level (1-7)."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "totalCount": {
+          "type": "integer",
+          "description": "Total questions in the quiz."
+        },
+        "xpEarned": {
+          "type": "integer",
+          "description": "XP awarded for this attempt."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "topicTitle",
+        "levelNumber",
+        "correctCount",
+        "totalCount",
+        "xpEarned",
+        "createdAt"
+      ]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Persisted message in the HACKING MASTER 001 Hindi AI Teacher chat history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message author role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Hindi/bilingual lesson or mentor response text."
+        },
+        "lessonContext": {
+          "type": "string",
+          "description": "Optional lesson or level context label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "content",
+        "lessonContext",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile, XP, level, and completed lessons/labs."
+    },
+    "/users/{userId}/quizHistory/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Student's completed quiz attempts."
+    },
+    "/users/{userId}/tutorMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Student's AI Teacher conversation history."
+    }
+  }
+}

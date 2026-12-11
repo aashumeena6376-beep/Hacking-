@@ -1,0 +1,6 @@
+{
+  "name": "Hacking Master",
+  "description": "Hindi Ethical Hacking and Cyber Security AI Teacher with step-by-step lessons, safe practice terminal, daily quizzes, and XP tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
